@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f8">
+<title>Trendora — Beauty, made beautiful</title>
+<style>
+:root{--pink:#e879a5;--deep:#a83f6b;--pale:#fff1f6;--ink:#30242a;--muted:#806d75;--white:#fff;--line:#f1dce5;--shadow:0 12px 35px rgba(115,47,76,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+.announcement{background:#9e4268;color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.08em}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:bold;letter-spacing:-1.5px;color:#9e4268}.logo span{color:#e879a5}
+.navlinks{display:flex;gap:24px;font-size:13px;color:#66545c}.navlinks a:hover{color:var(--deep)}
+.nav-actions{display:flex;gap:10px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:50px;padding:10px 14px;color:var(--ink)}
+.cart-count{display:inline-grid;place-items:center;background:var(--pink);color:#fff;border-radius:50%;width:19px;height:19px;font-size:11px;margin-left:4px}
+img,svg,video,iframe,embed,object{max-width:100%}
+.menu-toggle{display:none}
+.hero{background:linear-gradient(110deg,#fff0f5 0%,#fff8fa 52%,#fce4ed 100%);overflow:hidden}
+.hero-inner{max-width:1180px;margin:auto;min-height:490px;padding:65px 22px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+.eyebrow{color:var(--deep);font-size:11px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+h1{font:clamp(42px,6vw,70px)/1.02 Georgia,serif;letter-spacing:-2px;margin:18px 0;color:#402a34}
+h1 em{color:#c45d88;font-weight:400}.hero p{max-width:450px;color:#79636d;line-height:1.8;font-size:15px}
+.primary{background:#a83f6b;color:#fff;border:0;border-radius:30px;padding:14px 23px;font-weight:650;box-shadow:0 8px 20px #a83f6b2b}.primary:hover{background:#873453}
+.secondary{border:1px solid #d9a3b9;background:#fff;color:#944365;border-radius:30px;padding:13px 20px;font-weight:600}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hero-art{position:relative;min-height:340px;display:grid;place-items:center}
+.hero-art img{width:min(100%,470px);height:365px;object-fit:cover;border-radius:48% 48% 18px 18px;box-shadow:var(--shadow)}
+.hero-tag{position:absolute;bottom:22px;left:0;background:#fff;padding:15px 19px;border-radius:15px;box-shadow:var(--shadow);font:italic 17px Georgia,serif;color:#a83f6b}
+.trust{max-width:1180px;margin:auto;padding:20px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-bottom:1px solid var(--line)}
+.trust div{text-align:center;color:#806d75;font-size:12px}.trust strong{display:block;color:#553843;font-size:13px;margin-bottom:4px}
+section{max-width:1180px;margin:auto;padding:66px 22px}
+.section-head{text-align:center;margin-bottom:28px}.section-head .eyebrow{margin-bottom:10px}
+h2{font:38px Georgia,serif;margin:0 0 10px;color:#432d37}.section-head p{color:var(--muted);font-size:14px;margin:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 20px;flex-wrap:wrap}
+.search{border:1px solid var(--line);border-radius:25px;padding:11px 16px;min-width:220px;outline:none}.search:focus{border-color:var(--pink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#fff;color:#745b66;border-radius:22px;padding:9px 14px;font-size:12px}.filter.active,.filter:hover{background:var(--pale);border-color:#e6a7c0;color:#9e4268}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.product{border:1px solid #f4e6ec;border-radius:17px;overflow:hidden;background:#fff;transition:.2s;position:relative}.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product img{width:100%;height:220px;object-fit:cover;background:#fff2f6;display:block}.product-info{padding:15px}.category{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#bd7190}.product h3{font:18px Georgia,serif;margin:7px 0;color:#49333d}.desc{font-size:12px;color:#8b7880;line-height:1.5;min-height:36px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-weight:700;color:#9e4268}.add{border:0;background:#fff0f5;color:#9e4268;border-radius:20px;padding:9px 12px;font-size:12px;font-weight:700}.add:hover{background:#f7dbe7}
+.badge{position:absolute;top:12px;left:12px;background:#fff;border-radius:20px;padding:6px 10px;font-size:10px;color:#a34d71;box-shadow:0 3px 12px #0000000d}
+.empty{text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}
+.banner{max-width:none;background:#fff2f6;padding:0}.banner-inner{max-width:1180px;margin:auto;padding:48px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px}.banner h2{font-size:34px}.banner p{color:#806d75;line-height:1.6}
+footer{background:#392832;color:#f9eaf0;padding:42px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-logo{font:30px Georgia,serif}.footer-inner p{color:#d7bbc7;font-size:12px;line-height:1.7;max-width:360px}.fine{border-top:1px solid #ffffff24;margin-top:25px;padding-top:18px;color:#c9aeba;font-size:11px;text-align:center}
+.overlay{position:fixed;inset:0;background:#24151d88;z-index:30;display:none;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:#fff;width:min(440px,100%);height:100%;padding:24px;overflow:auto;box-shadow:-10px 0 40px #0002}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer h2{font-size:28px}.close{border:0;background:#fff0f5;border-radius:50%;width:36px;height:36px;color:#934264;font-size:20px}
+.cart-item{display:grid;grid-template-columns:65px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:10px}.cart-item h4{margin:0 0 5px;font:16px Georgia,serif}.cart-item small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{border:1px solid var(--line);background:#fff;border-radius:50%;width:23px;height:23px}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:22px 0}.checkout{width:100%}.note{font-size:11px;color:#8b7880;line-height:1.5;margin-top:12px}
+.modal{position:fixed;inset:0;background:#24151d88;z-index:40;display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{background:#fff;border-radius:20px;padding:25px;width:min(500px,100%);max-height:90vh;overflow:auto}.modal-card h2{font-size:29px}.modal-intro{color:#806d75;font-size:13px}.field{display:block;margin:13px 0}.field span{display:block;font-size:12px;color:#745b66;margin-bottom:6px}.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}.field textarea{min-height:75px;resize:vertical}.success{background:#f1fbf4;border:1px solid #cdebd4;color:#28643a;padding:13px;border-radius:10px;line-height:1.5;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr;gap:20px;padding-top:48px}.hero-art{min-height:280px}.hero-art img{height:290px}}
+@media(max-width:520px){.nav{padding:13px 15px}.logo{font-size:25px}.hero-inner{padding:42px 18px}.hero-art img{height:250px}section{padding:48px 16px}.grid{gap:11px}.product img{height:165px}.product-info{padding:11px}.product h3{font-size:16px}.price-row{align-items:flex-start;gap:6px;flex-direction:column}.add{width:100%}.banner-inner{padding:38px 18px;display:block}.banner h2{font-size:29px}.search{width:100%}.toolbar{align-items:stretch}}
+/* Phones and small tablets, plus larger phones held sideways: readable text, 44px tap targets, collapsed menu */
+@media(max-width:850px),(pointer:coarse) and (max-height:500px){
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.announcement{font-size:13px;letter-spacing:.04em}.eyebrow{font-size:13px;letter-spacing:.14em}.category,.badge,.cart-count{font-size:12px}.cart-count{width:22px;height:22px}
+.hero p,.trust div,.trust strong,.section-head p,.filter,.desc,.add,.footer-inner p,.fine,.cart-item small,.note,.modal-intro,.field span,.field textarea,.success{font-size:16px}
+.section-head p,.trust div,.fine{line-height:1.5}.field textarea{font-family:inherit}
+.nav{gap:10px}.logo{display:inline-flex;align-items:center;min-height:44px}
+.iconbtn,.filter,.add,.search{min-height:44px;min-width:44px}.iconbtn{white-space:nowrap}
+.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center}
+.menu-toggle{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--deep)}
+.menu-toggle svg{width:20px;height:20px}.menu-toggle .icon-close,.menu-toggle[aria-expanded=true] .icon-open{display:none}.menu-toggle[aria-expanded=true] .icon-close{display:block}
+.navlinks{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 22px 12px;max-height:calc(100vh - 76px);overflow:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);font-size:17px}
+.navlinks.open{display:flex}.navlinks a{display:flex;align-items:center;min-height:48px}.navlinks a+a{border-top:1px solid var(--line)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{display:flex;flex-direction:column}.product-info{display:flex;flex-direction:column;flex:1}.product h3{overflow-wrap:break-word}.price-row{margin-top:auto;padding-top:13px}
+.footer-inner a{display:flex;align-items:center;min-width:44px;min-height:44px}.footer-inner a+br{display:none}
+.banner-inner .primary{flex:none}.modal-intro{line-height:1.5}
+.close{flex:none;width:44px;height:44px}.qty button{width:44px;height:44px}.cart-item{grid-template-columns:65px minmax(0,1fr) auto}
+.drawer,.modal-card{overscroll-behavior:contain}
+}
+@media(max-width:600px){.trust{grid-template-columns:1fr;gap:16px;padding:22px 18px}.banner-inner .primary{margin-top:8px}}
+@media(max-width:520px){.shop-now{display:none}.navlinks{padding-left:15px;padding-right:15px}.add{padding:9px 6px}.drawer{padding:18px}}
+@media(max-width:359px){.grid{grid-template-columns:1fr}.product img{height:220px}}
+</style>
+</head>
+<body>
+<div class="announcement">A LITTLE LOVE FOR YOUR SKIN — FREE SHIPPING ON ORDERS OVER ₹999</div>
+<header><nav class="nav">
+<a class="logo" href="#">trendora<span>.</span></a>
+<div class="navlinks" id="navLinks"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">Our story</a><a href="#contact">Contact</a></div>
+<div class="nav-actions"><button class="iconbtn shop-now" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now</button><button class="iconbtn" onclick="openCart()">Bag <span class="cart-count" id="cartCount">0</span></button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg class="icon-open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg><svg class="icon-close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+</nav></header>
+<main>
+<div class="hero" id="home"><div class="hero-inner">
+<div><div class="eyebrow">Your everyday glow starts here</div><h1>Feel good.<br><em>Glow beautifully.</em></h1><p>Thoughtfully picked beauty and skincare essentials to make your everyday routine feel a little more special.</p><div class="hero-buttons"><a class="primary" href="#shop">Explore the collection</a><a class="secondary" href="#about">Discover Trendora</a></div></div>
+<div class="hero-art"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=85" alt="Skincare products arranged in soft pink light"><div class="hero-tag">A softer kind of self-care ✦</div></div>
+</div></div>
+<div class="trust"><div><strong>♡ Carefully curated</strong>Everyday beauty essentials</div><div><strong>✧ Simple self-care</strong>Little rituals, lovely moments</div><div><strong>♧ Made for your routine</strong>Discover your new favourites</div></div>
+<section id="shop"><div class="section-head"><div class="eyebrow">The Trendora edit</div><h2>Find your new favourites</h2><p>Beauty picks to brighten up your everyday routine.</p></div>
+<div class="toolbar"><input class="search" id="search" placeholder="Search products..." aria-label="Search products"><div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Skincare">Skincare</button><button class="filter" data-filter="Bodycare">Bodycare</button><button class="filter" data-filter="Beauty">Beauty</button><button class="filter" data-filter="Accessories">Accessories</button></div></div>
+<div class="grid" id="products"></div></section>
+<div class="banner" id="about"><div class="banner-inner"><div><div class="eyebrow">A note from Trendora</div><h2>Make time for your glow.</h2><p>We believe self-care doesn't need to be complicated. Find little things that make your routine feel lovely.</p></div><a class="primary" href="#shop">Shop the edit</a></div></div>
+<section id="contact"><div class="section-head"><div class="eyebrow">We're happy to help</div><h2>Let's stay in touch</h2><p>Questions about an item or an order? Reach out and we'll be glad to help.</p><p style="margin-top:16px"><a class="secondary" href="mailto:hello@trendora.example">hello@trendora.example</a></p></div></section>
+</main>
+<footer><div class="footer-inner"><div><div class="footer-logo">trendora.</div><p>Beauty, skincare and little everyday joys. Find your feel-good favourites with Trendora.</p></div><div><strong>Explore</strong><p><a href="#shop">Shop all</a><br><a href="#about">Our story</a><br><a href="#contact">Contact</a></p></div><div><strong>Customer care</strong><p>Order support<br>Shipping information<br>Returns & exchanges</p></div></div><div class="fine">© <span id="year"></span> Trendora. Demo storefront — product prices and checkout are illustrative.</div></footer>
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your bag</h2><button class="close" aria-label="Close bag" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><span>Subtotal</span><span id="subtotal">₹0</span></div><button class="primary checkout" onclick="checkout()">Continue to checkout</button><p class="note">Demo checkout only. No payment is collected and no order is sent. Connect a real payment and order system before selling.</p></aside></div>
+<div class="modal" id="checkoutModal"><div class="modal-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Checkout</h2><button class="close" aria-label="Close checkout" onclick="closeCheckout()">×</button></div><div id="checkoutContent"><p class="modal-intro">Enter your details to preview the order summary. This demo will not transmit personal information or place a real order.</p><form id="checkoutForm"><label class="field"><span>Full name</span><input required name="name" autocomplete="name" placeholder="Your name"></label><label class="field"><span>Email address</span><input required type="email" name="email" autocomplete="email" placeholder="you@example.com"></label><label class="field"><span>Delivery address</span><textarea required name="address" placeholder="Your address"></textarea></label><button class="primary" style="width:100%">Review demo order</button></form></div></div></div>
+<script>
+const products=[
+{id:1,name:"Rose Glow Cleanser",category:"Skincare",price:399,tag:"Bestseller",desc:"A gentle daily cleanse for a fresh-feeling face.",img:"https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Dew Drop Moisturizer",category:"Skincare",price:549,tag:"Daily favourite",desc:"A comforting moisture step for your routine.",img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Cloud Nine Body Lotion",category:"Bodycare",price:449,tag:"Soft & smooth",desc:"A feel-good body care essential for every day.",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Petal Tint Lip Balm",category:"Beauty",price:249,tag:"New",desc:"A pretty finishing touch for your everyday look.",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Silk Touch Hair Brush",category:"Accessories",price:299,tag:"Everyday pick",desc:"A simple accessory for your getting-ready ritual.",img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"Calm & Care Face Serum",category:"Skincare",price:699,tag:"Glow pick",desc:"An easy-to-layer addition to your skincare shelf.",img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"},
+{id:7,name:"Blush Hour Makeup Pouch",category:"Accessories",price:349,tag:"Cute essential",desc:"Keep your little beauty essentials together.",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"},
+{id:8,name:"Vanilla Bloom Hand Cream",category:"Bodycare",price:279,tag:"Pocket-sized",desc:"A lovely little hand-care companion.",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"}
+];
+let activeFilter="All",cart={};
+const rupee=n=>"₹"+n.toLocaleString("en-IN");
+function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const shown=products.filter(p=>(activeFilter==="All"||p.category===activeFilter)&&(p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));document.getElementById("products").innerHTML=shown.length?shown.map(p=>`<article class="product"><span class="badge">${p.tag}</span><img src="${p.img}" alt="${p.name}" loading="lazy"><div class="product-info"><div class="category">${p.category}</div><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span class="price">${rupee(p.price)}</span><button class="add" onclick="addToCart(${p.id})">＋ Add to bag</button></div></div></article>`).join(""):'<div class="empty">No products found. Try another search.</div>'}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;const entries=Object.entries(cart);let total=0;document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,qty])=>{const p=products.find(x=>x.id==id);total+=p.price*qty;return `<div class="cart-item"><img src="${p.img}" alt=""><div><h4>${p.name}</h4><small>${rupee(p.price)} each</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${qty}<button onclick="changeQty(${id},1)">+</button></div></div><strong>${rupee(p.price*qty)}</strong></div>`}).join(""):'<p style="color:#806d75;padding:25px 0">Your bag is waiting for something lovely.</p>';document.getElementById("subtotal").textContent=rupee(total)}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function openCart(){document.getElementById("cartOverlay").classList.add("open")}function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
+function checkout(){if(!Object.keys(cart).length){alert("Your bag is empty.");return}closeCart();document.getElementById("checkoutModal").classList.add("open")}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("open")}
+document.getElementById("checkoutForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.target);const summary=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id==id);return `${p.name} × ${q} — ${rupee(p.price*q)}`}).join("<br>");document.getElementById("checkoutContent").innerHTML=`<div class="success"><strong>Demo order preview created!</strong><br>This is not a real order. No payment or personal information has been sent.</div><p><strong>Items</strong><br>${summary}</p><p><strong>Subtotal:</strong> ${document.getElementById("subtotal").textContent}</p><p><strong>Delivery name:</strong> ${String(data.get("name")).replace(/[<>&"]/g,"")}</p><button class="secondary" style="width:100%" onclick="closeCheckout()">Close preview</button>`;cart={};updateCart()});
+document.getElementById("search").addEventListener("input",renderProducts);document.getElementById("filters").addEventListener("click",e=>{if(!e.target.matches("button"))return;activeFilter=e.target.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===e.target));renderProducts()});
+const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
+function setMenu(open){navLinks.classList.toggle("open",open);menuToggle.setAttribute("aria-expanded",open)}
+menuToggle.addEventListener("click",()=>setMenu(!navLinks.classList.contains("open")));
+document.addEventListener("click",e=>{if(!menuToggle.contains(e.target)&&(!navLinks.contains(e.target)||e.target.closest("a")))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&navLinks.classList.contains("open")){setMenu(false);menuToggle.focus()}});
+document.getElementById("year").textContent=new Date().getFullYear();renderProducts();updateCart();
+</script>
+</body></html>
